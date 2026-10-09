@@ -124,7 +124,7 @@ function GoalForm({ onClose }: { onClose: () => void }) {
     const v = Number(target);
     if (!title.trim()) return setError("Give your goal a name.");
     if (!Number.isFinite(v) || v <= 0) return setError("Target must be greater than 0.");
-    addGoal({ title: title.trim(), targetAmount: v, deadline: deadline || undefined });
+    addGoal({ title: title.trim(), targetAmount: v, ...(deadline ? { deadline } : {}) });
     onClose();
   }
 
