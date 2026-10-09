@@ -37,11 +37,12 @@ export function TransactionForm({ existing, onClose }: Props) {
       setError("Enter an amount greater than 0.");
       return;
     }
+    const trimmed = note.trim();
     const payload = {
       amount: Math.round(value * 100) / 100,
       type,
       category,
-      note: note.trim() || undefined,
+      ...(trimmed ? { note: trimmed } : {}),
       date,
     };
     if (existing) {
