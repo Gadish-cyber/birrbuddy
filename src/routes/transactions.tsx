@@ -8,6 +8,8 @@ import { TransactionRow } from "@/components/TransactionRow";
 export const Route = createFileRoute("/transactions")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { title: "Activity — BirrBuddy" },
       { name: "description", content: "All your income and expenses in one list. Edit or delete any entry." },
       { property: "og:title", content: "Activity — BirrBuddy" },

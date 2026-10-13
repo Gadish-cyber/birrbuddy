@@ -7,6 +7,8 @@ import { savingsPlan } from "@/lib/savings";
 export const Route = createFileRoute("/goals")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { title: "Tiny Savings Challenge — BirrBuddy" },
       { name: "description", content: "Set a savings goal and get small daily and weekly amounts to put aside." },
       { property: "og:title", content: "Tiny Savings Challenge — BirrBuddy" },

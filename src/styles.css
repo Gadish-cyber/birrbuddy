@@ -6,7 +6,7 @@
 
 /*
  * BirrBuddy design system.
- * Warm paper background, deep Ethiopian green primary, gold accent.
+ * Bank-reference green, clean white surfaces, yellow reports, teal savings.
  * Display font: Bricolage Grotesque. Body: DM Sans.
  */
 
@@ -42,6 +42,15 @@
   --color-gold-foreground: var(--gold-foreground);
   --color-income: var(--income);
   --color-expense: var(--expense);
+  --color-report: var(--report);
+  --color-report-foreground: var(--report-foreground);
+  --color-savings: var(--savings);
+  --color-savings-foreground: var(--savings-foreground);
+  --color-entry: var(--entry);
+  --color-entry-foreground: var(--entry-foreground);
+  --color-entry-surface: var(--entry-surface);
+  --color-entry-key: var(--entry-key);
+  --color-category-foreground: var(--category-foreground);
 }
 
 @theme {
@@ -50,24 +59,45 @@
 }
 
 :root {
-  --radius: 1rem;
-  --background: oklch(0.965 0.015 95);
+  --radius: 0.5rem;
+  --report: oklch(0.9 0.18 98);
+  --report-foreground: oklch(0.27 0.02 90);
+  --savings: oklch(0.65 0.12 172);
+  --savings-foreground: oklch(1 0 0);
+  --entry: oklch(0.63 0.13 235);
+  --entry-foreground: oklch(1 0 0);
+  --entry-surface: oklch(0.97 0.018 235);
+  --entry-key: oklch(0.87 0.065 230);
+  --category-foreground: oklch(1 0 0);
+  --category-1: oklch(0.62 0.22 300);
+  --category-2: oklch(0.59 0.21 25);
+  --category-3: oklch(0.58 0.14 238);
+  --category-4: oklch(0.59 0.17 150);
+  --category-5: oklch(0.62 0.16 70);
+  --category-6: oklch(0.58 0.2 345);
+  --category-7: oklch(0.54 0.14 270);
+  --category-8: oklch(0.52 0.06 190);
+  --bank-start: oklch(0.69 0.16 148);
+  --bank-end: oklch(0.53 0.18 151);
+  --bank-wave: oklch(0.79 0.11 149 / 0.22);
+  --bank-shadow: 0 8px 22px oklch(0.45 0.12 150 / 0.16);
+  --background: oklch(0.99 0 0);
   --foreground: oklch(0.25 0.03 160);
-  --card: oklch(0.99 0.008 95);
+  --card: oklch(1 0 0);
   --card-foreground: oklch(0.25 0.03 160);
-  --popover: oklch(0.99 0.008 95);
+  --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.25 0.03 160);
-  --primary: oklch(0.42 0.1 158);
-  --primary-foreground: oklch(0.97 0.02 95);
+  --primary: oklch(0.55 0.17 151);
+  --primary-foreground: oklch(1 0 0);
   --secondary: oklch(0.92 0.03 120);
   --secondary-foreground: oklch(0.35 0.06 155);
-  --muted: oklch(0.93 0.02 100);
+  --muted: oklch(0.96 0.005 250);
   --muted-foreground: oklch(0.5 0.03 140);
   --accent: oklch(0.8 0.13 85);
   --accent-foreground: oklch(0.3 0.05 90);
   --destructive: oklch(0.55 0.2 27);
   --destructive-foreground: oklch(0.98 0.01 95);
-  --border: oklch(0.88 0.02 110);
+  --border: oklch(0.92 0.005 250);
   --input: oklch(0.88 0.02 110);
   --ring: oklch(0.42 0.1 158);
   --gold: oklch(0.78 0.13 85);
@@ -96,14 +126,37 @@
 
 @layer components {
   .balance-hero {
-    background:
-      radial-gradient(120% 140% at 15% 0%, oklch(0.55 0.13 155) 0%, transparent 55%),
-      radial-gradient(100% 120% at 90% 110%, oklch(0.72 0.13 85 / 0.35) 0%, transparent 50%),
-      linear-gradient(160deg, oklch(0.38 0.1 158) 0%, oklch(0.3 0.08 162) 100%);
-    color: var(--color-primary-foreground);
+    background: linear-gradient(135deg, var(--bank-start), var(--bank-end));
+    color: var(--primary-foreground);
+    box-shadow: var(--bank-shadow);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
   }
+  .balance-hero::before, .balance-hero::after {
+    content: "";
+    position: absolute;
+    width: 130%;
+    height: 120%;
+    border: 22px solid var(--bank-wave);
+    border-radius: 45%;
+    transform: rotate(-20deg);
+    right: -65%;
+    top: 20%;
+    z-index: -1;
+  }
+  .balance-hero::after { right: -25%; top: -80%; }
+  .category-tile:nth-child(8n+1) { background: var(--category-1); }
+  .category-tile:nth-child(8n+2) { background: var(--category-2); }
+  .category-tile:nth-child(8n+3) { background: var(--category-3); }
+  .category-tile:nth-child(8n+4) { background: var(--category-4); }
+  .category-tile:nth-child(8n+5) { background: var(--category-5); }
+  .category-tile:nth-child(8n+6) { background: var(--category-6); }
+  .category-tile:nth-child(8n+7) { background: var(--category-7); }
+  .category-tile:nth-child(8n+8) { background: var(--category-8); }
+  .app-shell-shadow { box-shadow: 0 0 60px var(--border); }
+}
 
-  .app-shell-shadow {
-    box-shadow: 0 0 60px oklch(0.3 0.05 150 / 0.12);
-  }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
