@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Button } from "@/components/ui/button";
 import { useState } from "react";
-import { Plus, Trash2, X } from "lucide-react";
+import { Plus, Trash2, X, Target } from "lucide-react";
 import { useBirrBuddy, addGoal, updateGoal, deleteGoal, formatBirr, type SavingsGoal } from "@/lib/store";
 import { savingsPlan } from "@/lib/savings";
 
@@ -26,17 +27,17 @@ function GoalsPage() {
     <div className="px-4 pt-6">
       <div className="mb-1 flex items-center justify-between">
         <h1 className="text-2xl font-extrabold">Savings goals</h1>
-        <button onClick={() => setCreating(true)} className="flex items-center gap-1 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">
-          <Plus className="h-4 w-4" /> New
-        </button>
+        <Button variant="ghost" onClick={() => setCreating(true)} size="icon" aria-label="New savings goal" className="rounded-full bg-primary text-primary-foreground hover:bg-primary/90">
+          <Plus className="h-4 w-4" />
+        </Button>
       </div>
-      <p className="mb-5 text-sm text-muted-foreground">Tiny Savings Challenge — small steps, big wins.</p>
+      <p className="mb-5 text-sm text-muted-foreground">Tiny Savings Challenge</p>
 
       {goals.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-border p-8 text-center">
           <p className="text-3xl">🎧</p>
           <p className="mt-2 font-semibold">Start your first challenge</p>
-          <p className="text-sm text-muted-foreground">e.g. save 500 Br for headphones.</p>
+          
         </div>
       ) : (
         <div className="space-y-3">{goals.map((g) => <GoalCard key={g.id} goal={g} />)}</div>
@@ -61,21 +62,16 @@ function GoalCard({ goal }: { goal: SavingsGoal }) {
   }
 
   return (
-    <div className="rounded-3xl border border-border bg-card p-4">
-      <div className="mb-2 flex items-start justify-between">
-        <div>
-          <h3 className="text-lg font-bold">{goal.title}</h3>
-          <p className="text-sm text-muted-foreground">
-            {formatBirr(goal.savedAmount)} of {formatBirr(goal.targetAmount)}
-          </p>
+    <div className="border-b border-border pb-6">
+      <div className="mb-3 flex items-center justify-between gap-2"><h2 className="min-w-0 break-words text-lg font-bold">{goal.title}</h2><Button variant="ghost" size="icon" onClick={() => deleteGoal(goal.id)} aria-label="Delete goal" className="shrink-0 text-muted-foreground"><Trash2 /></Button></div>
+      <div className="mb-4 flex items-start gap-3 rounded-lg bg-savings p-4 text-savings-foreground">
+        <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-savings-foreground/85 text-savings"><Target className="h-8 w-8" /></span>
+        <div className="min-w-0 flex-1"><p className="text-xs opacity-85">Saved so far</p><p className="mt-1 break-words text-2xl font-semibold tabular-nums">{formatBirr(goal.savedAmount)}</p>
+          <div className="mt-3 flex items-center gap-2"><div className="h-2 flex-1 overflow-hidden rounded-full bg-savings-foreground/25"><div className="h-full rounded-full bg-savings-foreground transition-all" style={{ width: `${pct}%` }} /></div><span className="text-xs tabular-nums">{Math.round(pct)}%</span></div>
+          <p className="mt-3 text-xs opacity-90">Target {formatBirr(goal.targetAmount)}{goal.deadline ? ` · ${plan.daysLeft} days left` : ""}</p>
         </div>
-        <button onClick={() => deleteGoal(goal.id)} aria-label="Delete goal" className="rounded-full p-1.5 text-muted-foreground hover:bg-muted">
-          <Trash2 className="h-4 w-4" />
-        </button>
       </div>
-      <div className="mb-3 h-3 overflow-hidden rounded-full bg-muted">
-        <div className="h-full rounded-full bg-gold transition-all" style={{ width: `${pct}%` }} />
-      </div>
+      {goal.deadline && <p className="mb-3 text-xs text-muted-foreground">Deadline · {new Date(goal.deadline + "T00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}</p>}
 
       {done ? (
         <p className="mb-3 rounded-xl bg-secondary p-3 text-sm font-semibold text-secondary-foreground">🎉 Goal reached! Well done.</p>
@@ -97,10 +93,11 @@ function GoalCard({ goal }: { goal: SavingsGoal }) {
           value={amount}
           onChange={(e) => setAmount(e.target.value)}
           placeholder="Amount"
-          className="min-w-0 flex-1 rounded-xl border border-input bg-background px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-ring"
+          aria-label="Savings amount"
+          className="min-w-0 flex-1 rounded-md border border-input bg-background px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-ring"
         />
-        <button onClick={() => deposit(1)} className="rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground">Save</button>
-        <button onClick={() => deposit(-1)} className="rounded-xl bg-muted px-3 text-sm font-semibold text-muted-foreground">Withdraw</button>
+        <Button variant="ghost" onClick={() => deposit(1)} className="h-auto rounded-md bg-savings px-3 text-savings-foreground hover:bg-savings/90 text-sm font-semibold">Save</Button>
+        <Button variant="ghost" onClick={() => deposit(-1)} className="h-auto rounded-md bg-muted px-2 text-sm font-semibold text-muted-foreground">Withdraw</Button>
       </div>
     </div>
   );
@@ -108,9 +105,9 @@ function GoalCard({ goal }: { goal: SavingsGoal }) {
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-xl bg-muted p-2">
+    <div className="min-w-0 rounded-md bg-muted p-2">
       <p className="text-[11px] text-muted-foreground">{label}</p>
-      <p className="text-sm font-bold tabular-nums">{value}</p>
+      <p className="break-words text-sm font-bold tabular-nums">{value}</p>
     </div>
   );
 }
@@ -136,14 +133,14 @@ function GoalForm({ onClose }: { onClose: () => void }) {
       <form onSubmit={submit} onClick={(e) => e.stopPropagation()} className="w-full max-w-md space-y-3 rounded-t-3xl bg-card p-5 pb-8">
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-bold">New savings goal</h2>
-          <button type="button" onClick={onClose} aria-label="Close"><X className="h-5 w-5" /></button>
+          <Button variant="ghost" type="button" onClick={onClose} aria-label="Close"><X className="h-5 w-5" /></Button>
         </div>
         <input className={field} placeholder="What are you saving for?" value={title} onChange={(e) => setTitle(e.target.value)} autoFocus />
         <input className={field} type="number" inputMode="decimal" placeholder="Target amount (Br)" value={target} onChange={(e) => setTarget(e.target.value)} />
         <label className="block text-xs font-semibold uppercase tracking-wide text-muted-foreground">Deadline (optional)</label>
         <input className={field} type="date" value={deadline} onChange={(e) => setDeadline(e.target.value)} />
         {error && <p className="text-sm font-medium text-destructive">{error}</p>}
-        <button type="submit" className="w-full rounded-2xl bg-primary py-3.5 font-bold text-primary-foreground">Start challenge</button>
+        <Button variant="ghost" type="submit" className="h-12 w-full rounded-lg bg-primary hover:bg-primary/90 py-3.5 font-bold text-primary-foreground">Start challenge</Button>
       </form>
     </div>
   );

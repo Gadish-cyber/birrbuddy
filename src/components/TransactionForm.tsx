@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { ChevronLeft, Delete, Check } from "lucide-react";
 import {
@@ -88,28 +89,28 @@ export function TransactionForm({ existing, onClose }: Props) {
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-foreground/40 backdrop-blur-sm" onClick={onClose}>
       <div
         onClick={(e) => e.stopPropagation()}
-        className="flex max-h-[92dvh] w-full max-w-md flex-col overflow-hidden rounded-t-3xl bg-card shadow-2xl animate-in slide-in-from-bottom-8 duration-300"
+        className="flex max-h-[92dvh] w-full max-w-md flex-col overflow-hidden rounded-t-3xl bg-entry-surface shadow-2xl animate-in slide-in-from-bottom-8 duration-300"
       >
         {/* Header bar — Monefy style */}
-        <div className={`flex items-center justify-between px-4 py-3.5 text-primary-foreground ${type === "expense" ? "bg-expense" : "bg-income"}`}>
-          <button type="button" onClick={step === "category" ? () => setStep("amount") : onClose} aria-label="Back" className="rounded-full p-1">
+        <div className={`flex items-center justify-between px-4 py-3.5 text-entry-foreground bg-entry`}>
+          <Button variant="ghost" type="button" onClick={step === "category" ? () => setStep("amount") : onClose} aria-label="Back" className="h-8 rounded-full p-1 hover:bg-entry-foreground/15">
             <ChevronLeft className="h-6 w-6" />
-          </button>
+          </Button>
           <div className="flex rounded-full bg-primary-foreground/20 p-0.5 text-xs font-bold">
             {(["expense", "income"] as const).map((t) => (
-              <button
+              <Button variant="ghost"
                 key={t}
                 type="button"
                 onClick={() => switchType(t)}
                 className={`rounded-full px-3 py-1 capitalize ${type === t ? "bg-primary-foreground text-foreground" : "opacity-80"}`}
               >
                 {t}
-              </button>
+              </Button>
             ))}
           </div>
-          <button type="button" onClick={onClose} className="text-sm font-semibold opacity-90">
+          <Button variant="ghost" type="button" onClick={onClose} className="text-sm font-semibold opacity-90 hover:bg-entry-foreground/15">
             Cancel
-          </button>
+          </Button>
         </div>
 
         <div className="overflow-y-auto p-5 pb-8">
@@ -118,7 +119,7 @@ export function TransactionForm({ existing, onClose }: Props) {
             type="date"
             value={date}
             onChange={(e) => setDate(e.target.value)}
-            className="sr-only"
+            className="mx-auto mb-2 block rounded-md border border-border bg-background px-3 py-1 text-center text-sm"
             aria-label="Date"
           />
           <p className="mb-4 text-center text-sm font-semibold text-muted-foreground">📅 {displayDate}</p>
@@ -126,12 +127,12 @@ export function TransactionForm({ existing, onClose }: Props) {
           {/* Big amount display */}
           <div className="mb-1 flex items-center justify-center gap-3 rounded-2xl border border-border bg-background px-4 py-3">
             <span className="text-xs font-bold text-muted-foreground">ETB</span>
-            <span className={`min-w-0 flex-1 truncate text-center text-4xl font-extrabold tabular-nums ${type === "expense" ? "text-expense" : "text-income"}`}>
+            <span className={`min-w-0 flex-1 truncate text-center text-4xl font-extrabold tabular-nums ${type === "expense" ? "text-entry" : "text-income"}`}>
               {amount || "0"}
             </span>
-            <button type="button" onClick={() => pressKey("back")} aria-label="Delete digit" className="rounded-full p-1.5 text-muted-foreground hover:bg-muted">
+            <Button variant="ghost" type="button" onClick={() => pressKey("back")} aria-label="Delete digit" className="rounded-full p-1.5 text-muted-foreground hover:bg-muted">
               <Delete className="h-5 w-5" />
-            </button>
+            </Button>
           </div>
           {error && <p className="mb-1 text-center text-sm font-medium text-destructive">{error}</p>}
 
@@ -149,35 +150,36 @@ export function TransactionForm({ existing, onClose }: Props) {
               {/* Numeric keypad — Monefy style */}
               <div className="mb-4 grid grid-cols-3 gap-2">
                 {keys.map((k) => (
-                  <button
+                  <Button variant="ghost"
                     key={k}
+                    aria-label={k === "back" ? "Backspace" : k}
                     type="button"
                     onClick={() => pressKey(k)}
-                    className="flex h-14 items-center justify-center rounded-2xl bg-secondary text-2xl font-bold text-secondary-foreground transition-transform active:scale-95"
+                    className="flex h-14 items-center justify-center rounded-2xl bg-entry-key hover:bg-entry-key/80 text-2xl font-bold text-entry transition-transform active:scale-95"
                   >
                     {k === "back" ? <Delete className="h-6 w-6" /> : k}
-                  </button>
+                  </Button>
                 ))}
               </div>
-              <button
+              <Button variant="ghost"
                 type="button"
                 onClick={goToCategory}
-                className={`w-full rounded-full py-3.5 text-base font-bold text-primary-foreground transition-transform active:scale-95 ${type === "expense" ? "bg-expense" : "bg-income"}`}
+                className={`w-full rounded-full py-3.5 text-base font-bold text-entry-foreground bg-entry hover:bg-entry/90 transition-transform active:scale-95`}
               >
                 Select Category
-              </button>
+              </Button>
             </>
           ) : (
             <>
               {/* Emoji category grid — Monefy style */}
               <div className="mb-4 grid grid-cols-4 gap-3">
                 {categories.map((c) => (
-                  <button
+                  <Button variant="ghost"
                     key={c}
                     type="button"
                     onClick={() => setCategory(c)}
                     onDoubleClick={() => save(c)}
-                    className="flex flex-col items-center gap-1"
+                    className="h-auto flex-col gap-1 whitespace-normal p-0 hover:bg-transparent"
                   >
                     <span
                       className={`flex h-14 w-14 items-center justify-center rounded-full text-2xl transition-all ${
@@ -187,17 +189,17 @@ export function TransactionForm({ existing, onClose }: Props) {
                       {CATEGORY_EMOJI[c] ?? "✨"}
                     </span>
                     <span className="text-[11px] font-medium text-muted-foreground">{c}</span>
-                  </button>
+                  </Button>
                 ))}
               </div>
-              <button
+              <Button variant="ghost"
                 type="button"
                 onClick={() => save()}
                 disabled={!category}
-                className={`flex w-full items-center justify-center gap-2 rounded-full py-3.5 text-base font-bold text-primary-foreground transition-transform active:scale-95 disabled:opacity-40 ${type === "expense" ? "bg-expense" : "bg-income"}`}
+                className={`flex w-full items-center justify-center gap-2 rounded-full py-3.5 text-base font-bold text-entry-foreground bg-entry hover:bg-entry/90 transition-transform active:scale-95 disabled:opacity-40`}
               >
                 <Check className="h-5 w-5" /> Done
-              </button>
+              </Button>
             </>
           )}
         </div>

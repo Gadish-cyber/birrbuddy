@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { Plus, Trash2 } from "lucide-react";
 import { useBirrBuddy, deleteTransaction, type Transaction } from "@/lib/store";
@@ -36,20 +37,20 @@ function TransactionsPage() {
     <div className="px-4 pt-6">
       <div className="mb-4 flex items-center justify-between">
         <h1 className="text-2xl font-extrabold">Activity</h1>
-        <button onClick={() => setAdding(true)} className="flex items-center gap-1 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">
-          <Plus className="h-4 w-4" /> Add
-        </button>
+        <Button variant="ghost" onClick={() => setAdding(true)} size="icon" aria-label="Add transaction" className="rounded-full bg-primary text-primary-foreground hover:bg-primary/90">
+          <Plus className="h-4 w-4" />
+        </Button>
       </div>
 
-      <div className="mb-4 grid grid-cols-3 gap-1 rounded-2xl bg-muted p-1">
+      <div className="mb-4 grid grid-cols-3 gap-1 border-b border-border pb-2">
         {(["all", "income", "expense"] as const).map((f) => (
-          <button
+          <Button variant="ghost"
             key={f}
             onClick={() => setFilter(f)}
-            className={`rounded-xl py-2 text-sm font-semibold capitalize ${filter === f ? "bg-card text-foreground shadow-sm" : "text-muted-foreground"}`}
+            className={`rounded-md py-2 text-sm font-semibold capitalize ${filter === f ? "bg-secondary text-secondary-foreground" : "text-muted-foreground"}`}
           >
             {f}
-          </button>
+          </Button>
         ))}
       </div>
 
@@ -65,18 +66,18 @@ function TransactionsPage() {
         <div className="fixed inset-0 z-50 flex items-end justify-center bg-foreground/40" onClick={() => setSelected(null)}>
           <div className="w-full max-w-md space-y-2 rounded-t-3xl bg-card p-5 pb-8" onClick={(e) => e.stopPropagation()}>
             <p className="mb-2 font-bold">{selected.note || selected.category}</p>
-            <button
+            <Button variant="ghost"
               onClick={() => { setEditing(selected); setSelected(null); }}
-              className="w-full rounded-2xl bg-secondary py-3 font-semibold text-secondary-foreground"
+              className="h-11 w-full rounded-lg bg-secondary py-3 font-semibold text-secondary-foreground"
             >
               Edit
-            </button>
-            <button
+            </Button>
+            <Button variant="ghost"
               onClick={() => { deleteTransaction(selected.id); setSelected(null); }}
-              className="flex w-full items-center justify-center gap-2 rounded-2xl bg-destructive py-3 font-semibold text-destructive-foreground"
+              className="flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-destructive py-3 font-semibold text-destructive-foreground"
             >
               <Trash2 className="h-4 w-4" /> Delete
-            </button>
+            </Button>
           </div>
         </div>
       )}
