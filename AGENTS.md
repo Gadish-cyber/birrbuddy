@@ -11,3 +11,4 @@
 
 - Keep the screenshot-derived banking, savings, and report palettes in global semantic CSS tokens so references remain consistent across screens.
 - Use the reusable SpendingChart component with Recharts for category reports so chart rendering stays separate from report filtering and export logic.
+- Use the shared CategoryIcon component for category visuals so entry, activity, and reports keep the same icon mapping.

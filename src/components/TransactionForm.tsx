@@ -1,12 +1,12 @@
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
-import { ChevronLeft, Delete, Check } from "lucide-react";
+import { ChevronLeft, Delete, Check, CalendarDays } from "lucide-react";
+import { CategoryIcon } from "@/components/CategoryIcon";
 import {
   addTransaction,
   updateTransaction,
   EXPENSE_CATEGORIES,
   INCOME_CATEGORIES,
-  CATEGORY_EMOJI,
   todayISO,
   type Transaction,
   type TransactionType,
@@ -122,7 +122,7 @@ export function TransactionForm({ existing, onClose }: Props) {
             className="mx-auto mb-2 block rounded-md border border-border bg-background px-3 py-1 text-center text-sm"
             aria-label="Date"
           />
-          <p className="mb-4 text-center text-sm font-semibold text-muted-foreground">📅 {displayDate}</p>
+          <p className="mb-4 flex items-center justify-center gap-2 text-center text-sm font-semibold text-muted-foreground"><CalendarDays aria-hidden="true" className="h-4 w-4 shrink-0" /> {displayDate}</p>
 
           {/* Big amount display */}
           <div className="mb-1 flex items-center justify-center gap-3 rounded-2xl border border-border bg-background px-4 py-3">
@@ -171,7 +171,7 @@ export function TransactionForm({ existing, onClose }: Props) {
             </>
           ) : (
             <>
-              {/* Emoji category grid — Monefy style */}
+              {/* Icon category grid — Monefy style */}
               <div className="mb-4 grid grid-cols-4 gap-3">
                 {categories.map((c) => (
                   <Button variant="ghost"
@@ -186,7 +186,7 @@ export function TransactionForm({ existing, onClose }: Props) {
                         category === c ? "ring-3 ring-primary bg-muted scale-105" : "bg-muted"
                       }`}
                     >
-                      {CATEGORY_EMOJI[c] ?? "✨"}
+                      <CategoryIcon category={c} className="h-6 w-6" />
                     </span>
                     <span className="text-[11px] font-medium text-muted-foreground">{c}</span>
                   </Button>

@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
-import { CATEGORY_EMOJI, formatBirr, type Transaction } from "@/lib/store";
+import { formatBirr, type Transaction } from "@/lib/store";
+import { CategoryIcon } from "@/components/CategoryIcon";
 
 export function TransactionRow({ tx, onClick }: { tx: Transaction; onClick?: () => void }) {
   const isIncome = tx.type === "income";
@@ -10,7 +11,7 @@ export function TransactionRow({ tx, onClick }: { tx: Transaction; onClick?: () 
       className="flex w-full items-center gap-3 h-auto rounded-none border-b border-border bg-card px-0 py-3 text-left transition-colors hover:bg-muted"
     >
       <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-muted text-xl">
-        {CATEGORY_EMOJI[tx.category] ?? "✨"}
+        <CategoryIcon category={tx.category} className="h-5 w-5" />
       </span>
       <span className="min-w-0 flex-1">
         <span className="block truncate font-semibold">{tx.note || tx.category}</span>

@@ -47,21 +47,6 @@ export const INCOME_CATEGORIES = [
   "Other",
 ] as const;
 
-export const CATEGORY_EMOJI: Record<string, string> = {
-  Food: "🍛",
-  Transport: "🚌",
-  School: "📚",
-  Entertainment: "🎬",
-  "Airtime & Data": "📱",
-  Health: "💊",
-  Clothing: "👕",
-  Allowance: "💵",
-  Salary: "💼",
-  "Side hustle": "🛠️",
-  Gift: "🎁",
-  Other: "✨",
-};
-
 let data: BirrBuddyData = EMPTY_DATA;
 let hydrated = false;
 const listeners = new Set<() => void>();
