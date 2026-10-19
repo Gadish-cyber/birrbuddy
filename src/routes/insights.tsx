@@ -3,7 +3,8 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { SpendingChart } from "@/components/SpendingChart";
 import { Download } from "lucide-react";
-import { useBirrBuddy, formatBirr, CATEGORY_EMOJI, type Transaction } from "@/lib/store";
+import { useBirrBuddy, formatBirr, type Transaction } from "@/lib/store";
+import { CategoryIcon } from "@/components/CategoryIcon";
 
 export const Route = createFileRoute("/insights")({
   head: () => ({
@@ -79,7 +80,7 @@ function InsightsPage() {
           <div className="grid grid-cols-2 gap-3">
             {cats.map(([cat, amt]) => (
               <div key={cat} className="category-tile flex min-h-[118px] min-w-0 flex-col justify-between rounded-md p-3 text-category-foreground">
-                <div className="flex items-start gap-2"><span className="text-2xl">{CATEGORY_EMOJI[cat] ?? "✨"}</span><div className="min-w-0"><p className="break-words text-base font-semibold tabular-nums">{amt.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p><p className="text-[10px]">ETB</p></div></div>
+                <div className="flex items-start gap-2"><CategoryIcon category={cat} className="h-6 w-6 shrink-0" /><div className="min-w-0"><p className="break-words text-base font-semibold tabular-nums">{amt.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p><p className="text-[10px]">ETB</p></div></div>
                 <div className="mt-3 flex items-end justify-between gap-2"><span className="text-xs font-medium">{cat}</span><span className="shrink-0 rounded-sm bg-foreground/15 px-2 py-1 text-[10px]">{Math.round(amt / expense * 100)}%</span></div>
               </div>
             ))}

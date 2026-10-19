@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { Plus, TrendingUp, TrendingDown, Wallet, CalendarDays } from "lucide-react";
+import { Plus, TrendingUp, TrendingDown, Wallet, CalendarDays, Hand, Target, Coins } from "lucide-react";
 import { useBirrBuddy, formatBirr } from "@/lib/store";
 import { TransactionForm } from "@/components/TransactionForm";
 import { Button } from "@/components/ui/button";
@@ -35,7 +35,7 @@ function Dashboard() {
     <div className="px-4 pt-6">
       <header className="mb-5 flex items-center justify-between">
         <div>
-          <p className="text-sm text-muted-foreground">Selam 👋</p>
+          <p className="flex items-center gap-1.5 text-sm text-muted-foreground">Selam <Hand aria-hidden="true" className="h-4 w-4" /></p>
           <h1 className="text-2xl font-extrabold tracking-normal">BirrBuddy</h1>
         </div>
         <span className="flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1 text-xs font-semibold text-secondary-foreground">
@@ -62,7 +62,7 @@ function Dashboard() {
       {topGoal && (
         <Link to="/goals" className="mb-5 block rounded-lg bg-savings p-4 text-savings-foreground">
           <div className="mb-2 flex justify-between text-sm">
-            <span className="font-semibold">🎯 {topGoal.title}</span>
+            <span className="flex min-w-0 items-center gap-2 font-semibold"><Target aria-hidden="true" className="h-4 w-4 shrink-0" /> {topGoal.title}</span>
             <span className="text-muted-foreground">
               {Math.min(100, Math.round((topGoal.savedAmount / topGoal.targetAmount) * 100))}%
             </span>
@@ -79,7 +79,7 @@ function Dashboard() {
       </div>
       {transactions.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-border p-8 text-center">
-          <p className="text-3xl">🪙</p>
+          <Coins aria-hidden="true" className="mx-auto h-8 w-8 text-muted-foreground" />
           <p className="mt-2 font-semibold">No transactions yet</p>
           
         </div>

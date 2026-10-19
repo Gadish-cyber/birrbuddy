@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
-import { Plus, Trash2, X, Target } from "lucide-react";
+import { Plus, Trash2, X, Target, Headphones, PartyPopper } from "lucide-react";
 import { useBirrBuddy, addGoal, updateGoal, deleteGoal, formatBirr, type SavingsGoal } from "@/lib/store";
 import { savingsPlan } from "@/lib/savings";
 
@@ -35,7 +35,7 @@ function GoalsPage() {
 
       {goals.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-border p-8 text-center">
-          <p className="text-3xl">🎧</p>
+          <Headphones aria-hidden="true" className="mx-auto h-8 w-8 text-muted-foreground" />
           <p className="mt-2 font-semibold">Start your first challenge</p>
           
         </div>
@@ -74,7 +74,7 @@ function GoalCard({ goal }: { goal: SavingsGoal }) {
       {goal.deadline && <p className="mb-3 text-xs text-muted-foreground">Deadline · {new Date(goal.deadline + "T00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}</p>}
 
       {done ? (
-        <p className="mb-3 rounded-xl bg-secondary p-3 text-sm font-semibold text-secondary-foreground">🎉 Goal reached! Well done.</p>
+        <p className="mb-3 flex items-center gap-2 rounded-xl bg-secondary p-3 text-sm font-semibold text-secondary-foreground"><PartyPopper aria-hidden="true" className="h-5 w-5 shrink-0" /> Goal reached! Well done.</p>
       ) : plan.perDay !== null ? (
         <div className="mb-3 grid grid-cols-3 gap-2 text-center">
           <Stat label="Per day" value={formatBirr(plan.perDay)} />
