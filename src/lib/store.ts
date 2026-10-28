@@ -19,14 +19,27 @@ export interface SavingsGoal {
   deadline?: string;
 }
 
+export type BankId = "cbe" | "coop" | "awash" | "abyssinia" | "amhara";
+
+export const BANKS: { id: BankId; name: string; short: string }[] = [
+  { id: "cbe", name: "Commercial Bank of Ethiopia", short: "CBE" },
+  { id: "coop", name: "Cooperative Bank of Oromia", short: "Coop" },
+  { id: "awash", name: "Awash Bank", short: "Awash" },
+  { id: "abyssinia", name: "Bank of Abyssinia", short: "Abyssinia" },
+  { id: "amhara", name: "Amhara Bank", short: "Amhara" },
+];
+
+const DEFAULT_BANK: BankId = "cbe";
+
 interface BirrBuddyData {
   transactions: Transaction[];
   goals: SavingsGoal[];
+  bank: BankId;
 }
 
 const STORAGE_KEY = "birrbuddy-data-v1";
 
-const EMPTY_DATA: BirrBuddyData = { transactions: [], goals: [] };
+const EMPTY_DATA: BirrBuddyData = { transactions: [], goals: [], bank: DEFAULT_BANK };
 
 export const EXPENSE_CATEGORIES = [
   "Food",
@@ -60,6 +73,7 @@ function load(): BirrBuddyData {
     return {
       transactions: Array.isArray(parsed.transactions) ? parsed.transactions : [],
       goals: Array.isArray(parsed.goals) ? parsed.goals : [],
+      bank: BANKS.some((b) => b.id === parsed.bank) ? parsed.bank : DEFAULT_BANK,
     };
   } catch {
     return EMPTY_DATA;
@@ -145,6 +159,12 @@ export function updateGoal(id: string, patch: Partial<Omit<SavingsGoal, "id">>) 
 export function deleteGoal(id: string) {
   ensureHydrated();
   data = { ...data, goals: data.goals.filter((g) => g.id !== id) };
+  emit();
+}
+
+export function setBank(bank: BankId) {
+  ensureHydrated();
+  data = { ...data, bank };
   emit();
 }
 

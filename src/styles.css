@@ -124,6 +124,38 @@
   }
 }
 
+/* Bank card themes — brand colors of Ethiopian banks, chosen by the user. */
+[data-bank="cbe"] {
+  --bank-start: oklch(0.52 0.16 305);
+  --bank-end: oklch(0.38 0.14 300);
+  --bank-wave: oklch(0.78 0.13 85 / 0.3);
+  --bank-shadow: 0 8px 22px oklch(0.4 0.14 300 / 0.25);
+}
+[data-bank="coop"] {
+  --bank-start: oklch(0.72 0.16 60);
+  --bank-end: oklch(0.42 0.1 250);
+  --bank-wave: oklch(0.85 0.1 60 / 0.25);
+  --bank-shadow: 0 8px 22px oklch(0.45 0.12 250 / 0.22);
+}
+[data-bank="awash"] {
+  --bank-start: oklch(0.75 0.15 75);
+  --bank-end: oklch(0.55 0.16 55);
+  --bank-wave: oklch(0.9 0.1 90 / 0.3);
+  --bank-shadow: 0 8px 22px oklch(0.5 0.14 60 / 0.22);
+}
+[data-bank="abyssinia"] {
+  --bank-start: oklch(0.55 0.2 27);
+  --bank-end: oklch(0.4 0.16 25);
+  --bank-wave: oklch(0.78 0.13 85 / 0.28);
+  --bank-shadow: 0 8px 22px oklch(0.4 0.15 27 / 0.25);
+}
+[data-bank="amhara"] {
+  --bank-start: oklch(0.55 0.14 250);
+  --bank-end: oklch(0.38 0.12 255);
+  --bank-wave: oklch(0.75 0.1 250 / 0.25);
+  --bank-shadow: 0 8px 22px oklch(0.4 0.12 250 / 0.25);
+}
+
 @layer components {
   .balance-hero {
     background: linear-gradient(135deg, var(--bank-start), var(--bank-end));

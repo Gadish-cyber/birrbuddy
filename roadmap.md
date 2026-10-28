@@ -4,3 +4,4 @@
 - [x] Align Activity and Savings with the reference styling without changing stored data.
 - [x] Verify transaction entry, reports, savings, and mobile layout.
 - [x] Replace emojis throughout the app with consistent Lucide icons.
+- [x] Bank card themes: customer picks CBE, Coop, Awash, Abyssinia, or Amhara Bank in Settings; balance card takes that bank's colors (persisted)
