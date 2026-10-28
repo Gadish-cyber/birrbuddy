@@ -73,6 +73,7 @@ function load(): BirrBuddyData {
     return {
       transactions: Array.isArray(parsed.transactions) ? parsed.transactions : [],
       goals: Array.isArray(parsed.goals) ? parsed.goals : [],
+      bank: BANKS.some((b) => b.id === parsed.bank) ? parsed.bank : DEFAULT_BANK,
     };
   } catch {
     return EMPTY_DATA;
@@ -158,6 +159,12 @@ export function updateGoal(id: string, patch: Partial<Omit<SavingsGoal, "id">>) 
 export function deleteGoal(id: string) {
   ensureHydrated();
   data = { ...data, goals: data.goals.filter((g) => g.id !== id) };
+  emit();
+}
+
+export function setBank(bank: BankId) {
+  ensureHydrated();
+  data = { ...data, bank };
   emit();
 }
 
