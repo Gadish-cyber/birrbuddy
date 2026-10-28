@@ -21,7 +21,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Dashboard() {
-  const { transactions, goals } = useBirrBuddy();
+  const { transactions, goals, bank } = useBirrBuddy();
   const [open, setOpen] = useState(false);
 
   const income = transactions.filter((t) => t.type === "income").reduce((s, t) => s + t.amount, 0);
@@ -30,6 +30,7 @@ function Dashboard() {
   const topGoal = goals[0];
   const latestDate = [...transactions].sort((a, b) => b.date.localeCompare(a.date))[0]?.date;
   const [editing, setEditing] = useState<(typeof transactions)[number] | undefined>();
+  const bankName = BANKS.find((b) => b.id === bank)?.name ?? "My wallet";
 
   return (
     <div className="px-4 pt-6">
@@ -38,19 +39,23 @@ function Dashboard() {
           <p className="flex items-center gap-1.5 text-sm text-muted-foreground">Selam <Hand aria-hidden="true" className="h-4 w-4" /></p>
           <h1 className="text-2xl font-extrabold tracking-normal">BirrBuddy</h1>
         </div>
-        <span className="flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1 text-xs font-semibold text-secondary-foreground">
-          <Wallet className="h-3.5 w-3.5" /> My wallet
-        </span>
+        <Link
+          to="/settings"
+          aria-label="Settings"
+          className="flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1 text-xs font-semibold text-secondary-foreground"
+        >
+          <Settings className="h-3.5 w-3.5" /> Card
+        </Link>
       </header>
 
-      <section aria-label="Wallet balance" className="balance-hero mb-5 rounded-xl">
+      <section aria-label="Wallet balance" data-bank={bank} className="balance-hero mb-5 rounded-xl">
         <div className="flex min-h-[165px] flex-col items-center justify-center px-4 py-5 text-center">
           <span className="mb-2 flex h-11 w-11 items-center justify-center rounded-full bg-primary-foreground text-primary"><Wallet className="h-6 w-6" /></span>
           <p className="text-xs opacity-90">Current balance</p>
           <p className="mt-1 w-full break-words font-display text-3xl font-extrabold tabular-nums">{formatBirr(balance)}</p>
         </div>
         <div className="grid grid-cols-2 gap-3 bg-primary-foreground/15 px-4 py-3 text-[10px]">
-          <div className="flex items-center gap-2"><Wallet className="h-7 w-7 shrink-0 rounded-md bg-primary-foreground/15 p-1.5" /><div><p className="opacity-80">Wallet</p><p className="font-semibold">Personal · ETB</p></div></div>
+          <div className="flex items-center gap-2"><Wallet className="h-7 w-7 shrink-0 rounded-md bg-primary-foreground/15 p-1.5" /><div><p className="opacity-80">Wallet</p><p className="font-semibold">{bankName} · ETB</p></div></div>
           <div className="flex items-center gap-2"><CalendarDays className="h-7 w-7 shrink-0 rounded-md bg-primary-foreground/15 p-1.5" /><div><p className="opacity-80">Last transaction</p><p className="font-semibold">{latestDate ? new Date(latestDate + "T00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "No transactions"}</p></div></div>
         </div>
       </section>
