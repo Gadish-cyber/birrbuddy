@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { Plus, TrendingUp, TrendingDown, Wallet, CalendarDays, Hand, Target, Coins } from "lucide-react";
-import { useBirrBuddy, formatBirr } from "@/lib/store";
+import { Plus, TrendingUp, TrendingDown, Wallet, CalendarDays, Hand, Target, Coins, Settings } from "lucide-react";
+import { useBirrBuddy, formatBirr, BANKS } from "@/lib/store";
 import { TransactionForm } from "@/components/TransactionForm";
 import { Button } from "@/components/ui/button";
 import { TransactionRow } from "@/components/TransactionRow";
